@@ -25,8 +25,8 @@ import {
 } from 'recharts';
 import { 
   mockAnnouncements 
-} from '../data/mockData';
-import { dbService } from '../services/dbService';
+} from '../../data/mockData';
+import { dbService } from '../../services/dbService';
 
 interface DashboardProps {
   role: string;

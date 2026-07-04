@@ -1,17 +1,17 @@
 import { useState, useEffect } from 'react';
-import { Sidebar } from './components/Sidebar';
-import { Header } from './components/Header';
-import { Dashboard } from './components/Dashboard';
-import { EmployeeManagement } from './components/EmployeeManagement';
-import { Recruitment } from './components/Recruitment';
-import { Attendance } from './components/Attendance';
-import { Leave } from './components/Leave';
-import { Payroll } from './components/Payroll';
-import { Performance } from './components/Performance';
-import { AssetHelpdesk } from './components/AssetHelpdesk';
-import { AdminSettings } from './components/AdminSettings';
-import { AIChatbot } from './components/AIChatbot';
-import { Authentication } from './components/Authentication';
+import { Sidebar } from './components/core/Sidebar';
+import { Header } from './components/core/Header';
+import { Dashboard } from './components/core/Dashboard';
+import { EmployeeManagement } from './components/employees/EmployeeManagement';
+import { Recruitment } from './components/operations/Recruitment';
+import { Attendance } from './components/employees/Attendance';
+import { Leave } from './components/employees/Leave';
+import { Payroll } from './components/payroll/Payroll';
+import { Performance } from './components/operations/Performance';
+import { AssetHelpdesk } from './components/operations/AssetHelpdesk';
+import { AdminSettings } from './components/operations/AdminSettings';
+import { AIChatbot } from './components/core/AIChatbot';
+import { Authentication } from './components/core/Authentication';
 
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);

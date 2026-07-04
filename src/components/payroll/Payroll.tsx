@@ -8,7 +8,7 @@ import {
   CheckCircle,
   Eye
 } from 'lucide-react';
-import { mockEmployees, type Employee } from '../data/mockData';
+import { mockEmployees, type Employee } from '../../data/mockData';
 
 interface PayrollProps {
   role?: string;

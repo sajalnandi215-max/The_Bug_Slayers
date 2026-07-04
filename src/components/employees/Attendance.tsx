@@ -8,8 +8,8 @@ import {
   UserCheck,
   Smartphone
 } from 'lucide-react';
-import { type AttendanceRecord } from '../data/mockData';
-import { dbService } from '../services/dbService';
+import { type AttendanceRecord } from '../../data/mockData';
+import { dbService } from '../../services/dbService';
 
 interface AttendanceProps {
   role: string;

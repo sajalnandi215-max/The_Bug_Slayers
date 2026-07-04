@@ -10,8 +10,8 @@ import {
   Star,
   TrendingUp
 } from 'lucide-react';
-import { type Candidate, type Job } from '../data/mockData';
-import { dbService } from '../services/dbService';
+import { type Candidate, type Job } from '../../data/mockData';
+import { dbService } from '../../services/dbService';
 
 export const Recruitment: React.FC = () => {
   const [candidates, setCandidates] = useState<Candidate[]>([]);

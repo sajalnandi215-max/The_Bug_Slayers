@@ -11,8 +11,8 @@ import {
   User,
   Paperclip
 } from 'lucide-react';
-import { type Employee } from '../data/mockData';
-import { dbService } from '../services/dbService';
+import { type Employee } from '../../data/mockData';
+import { dbService } from '../../services/dbService';
 
 interface EmployeeManagementProps {
   role: string;

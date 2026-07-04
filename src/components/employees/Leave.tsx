@@ -5,8 +5,8 @@ import {
   CheckCircle, 
   XCircle
 } from 'lucide-react';
-import { mockLeaveBalances, type LeaveRequest } from '../data/mockData';
-import { dbService } from '../services/dbService';
+import { mockLeaveBalances, type LeaveRequest } from '../../data/mockData';
+import { dbService } from '../../services/dbService';
 
 interface LeaveProps {
   role: string;

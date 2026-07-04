@@ -8,7 +8,7 @@ import {
   Sparkles,
   Plus
 } from 'lucide-react';
-import { mockGoals, mockCourses, type Goal, type Course } from '../data/mockData';
+import { mockGoals, mockCourses, type Goal, type Course } from '../../data/mockData';
 
 interface PerformanceProps {
   defaultSubTab?: 'okrs' | 'feedback' | 'lms';

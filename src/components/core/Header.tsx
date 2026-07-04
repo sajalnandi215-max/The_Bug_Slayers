@@ -10,7 +10,7 @@ import {
   HelpCircle,
   LogOut
 } from 'lucide-react';
-import { mockNotifications } from '../data/mockData';
+import { mockNotifications } from '../../data/mockData';
 
 interface HeaderProps {
   darkMode: boolean;

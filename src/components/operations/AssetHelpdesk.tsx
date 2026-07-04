@@ -4,8 +4,8 @@ import {
   Plus, 
   X
 } from 'lucide-react';
-import { type Asset, type Ticket } from '../data/mockData';
-import { dbService } from '../services/dbService';
+import { type Asset, type Ticket } from '../../data/mockData';
+import { dbService } from '../../services/dbService';
 
 interface AssetHelpdeskProps {
   role: string;

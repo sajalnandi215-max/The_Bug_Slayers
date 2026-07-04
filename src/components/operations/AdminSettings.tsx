@@ -6,8 +6,8 @@ import {
   Check, 
   AlertTriangle
 } from 'lucide-react';
-import { type AuditLog } from '../data/mockData';
-import { dbService } from '../services/dbService';
+import { type AuditLog } from '../../data/mockData';
+import { dbService } from '../../services/dbService';
 
 export const AdminSettings: React.FC = () => {
   const [activeSubTab, setActiveSubTab] = useState<'rbac' | 'logs' | 'backup'>('rbac');
