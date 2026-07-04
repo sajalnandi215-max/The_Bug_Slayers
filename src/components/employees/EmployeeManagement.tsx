@@ -183,11 +183,9 @@ export const EmployeeManagement: React.FC<EmployeeManagementProps> = ({ role }) 
               >
                 <div className="flex items-start justify-between">
                   <div className="flex items-center space-x-3">
-                    <img
-                      src={emp.photo}
-                      alt={emp.name}
-                      className="h-12 w-12 rounded-xl object-cover border border-slate-200 dark:border-slate-800"
-                    />
+                    <div className="h-12 w-12 rounded-xl bg-slate-150 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-500 shadow-sm flex-shrink-0">
+                      <User className="h-6 w-6" />
+                    </div>
                     <div>
                       <h4 className="text-xs font-bold font-outfit text-slate-950 dark:text-white">{emp.name}</h4>
                       <p className="text-[10px] text-slate-400 mt-0.5">{emp.designation}</p>
@@ -243,11 +241,9 @@ export const EmployeeManagement: React.FC<EmployeeManagementProps> = ({ role }) 
 
             {/* Profile Overview Header */}
             <div className="flex items-center space-x-3.5 pb-4 border-b border-slate-200/40 dark:border-slate-800/40">
-              <img
-                src={selectedEmployee.photo}
-                alt={selectedEmployee.name}
-                className="h-14 w-14 rounded-2xl object-cover border border-slate-200 dark:border-slate-800"
-              />
+              <div className="h-14 w-14 rounded-2xl bg-slate-150 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-500 shadow-sm flex-shrink-0">
+                <User className="h-7 w-7" />
+              </div>
               <div>
                 <h4 className="font-outfit font-bold text-slate-900 dark:text-white">{selectedEmployee.name}</h4>
                 <p className="text-xs text-slate-500 mt-0.5">{selectedEmployee.designation}</p>
