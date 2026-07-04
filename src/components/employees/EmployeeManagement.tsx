@@ -313,16 +313,16 @@ export const EmployeeManagement: React.FC<EmployeeManagementProps> = ({ role }) 
 
               {profileTab === 'salary' && (
                 <div className="space-y-2">
-                  <div className="flex justify-between py-1 border-b border-slate-100/50 dark:border-slate-900/50"><span className="text-slate-400 font-medium">Basic Component</span><span>${selectedEmployee.salary.basic} / mo</span></div>
-                  <div className="flex justify-between py-1 border-b border-slate-100/50 dark:border-slate-900/50"><span className="text-slate-400 font-medium">HRA</span><span>${selectedEmployee.salary.hra} / mo</span></div>
-                  <div className="flex justify-between py-1 border-b border-slate-100/50 dark:border-slate-900/50"><span className="text-slate-400 font-medium">Allowances</span><span>${selectedEmployee.salary.allowances} / mo</span></div>
-                  <div className="flex justify-between py-1 border-b border-slate-100/50 dark:border-slate-900/50"><span className="text-rose-500 font-medium">Deductions</span><span className="text-rose-500">-${selectedEmployee.salary.deductions}</span></div>
-                  <div className="flex justify-between py-1 border-b border-slate-100/50 dark:border-slate-900/50"><span className="text-rose-500 font-medium">Tax Component</span><span className="text-rose-500">-${selectedEmployee.salary.tax}</span></div>
-                  <div className="flex justify-between py-1 font-bold border-t border-slate-200/50 dark:border-slate-800/50 pt-2"><span className="text-slate-900 dark:text-white">Net Salary</span><span className="text-indigo-600 dark:text-indigo-400">${selectedEmployee.salary.net} / mo</span></div>
+                  <div className="flex justify-between py-1 border-b border-slate-100/50 dark:border-slate-900/50"><span className="text-slate-400 font-medium">Basic Component</span><span>Rs. {selectedEmployee.salary.basic} / mo</span></div>
+                  <div className="flex justify-between py-1 border-b border-slate-100/50 dark:border-slate-900/50"><span className="text-slate-400 font-medium">HRA</span><span>Rs. {selectedEmployee.salary.hra} / mo</span></div>
+                  <div className="flex justify-between py-1 border-b border-slate-100/50 dark:border-slate-900/50"><span className="text-slate-400 font-medium">Allowances</span><span>Rs. {selectedEmployee.salary.allowances} / mo</span></div>
+                  <div className="flex justify-between py-1 border-b border-slate-100/50 dark:border-slate-900/50"><span className="text-rose-500 font-medium">Deductions</span><span className="text-rose-500">-Rs. {selectedEmployee.salary.deductions}</span></div>
+                  <div className="flex justify-between py-1 border-b border-slate-100/50 dark:border-slate-900/50"><span className="text-rose-500 font-medium">Tax Component</span><span className="text-rose-500">-Rs. {selectedEmployee.salary.tax}</span></div>
+                  <div className="flex justify-between py-1 font-bold border-t border-slate-200/50 dark:border-slate-800/50 pt-2"><span className="text-slate-900 dark:text-white">Net Salary</span><span className="text-indigo-600 dark:text-indigo-400">Rs. {selectedEmployee.salary.net} / mo</span></div>
                   
                   <div className="mt-4 p-3 rounded-xl bg-indigo-500/5 border border-indigo-500/10 grid grid-cols-2 gap-2 text-[10px]">
-                    <div><span className="text-slate-400">PF Contribution:</span> <span className="font-semibold block text-slate-800 dark:text-slate-200">${selectedEmployee.salary.pf}</span></div>
-                    <div><span className="text-slate-400">ESI Component:</span> <span className="font-semibold block text-slate-800 dark:text-slate-200">${selectedEmployee.salary.esi}</span></div>
+                    <div><span className="text-slate-400">PF Contribution:</span> <span className="font-semibold block text-slate-800 dark:text-slate-200">Rs. {selectedEmployee.salary.pf}</span></div>
+                    <div><span className="text-slate-400">ESI Component:</span> <span className="font-semibold block text-slate-800 dark:text-slate-200">Rs. {selectedEmployee.salary.esi}</span></div>
                   </div>
                 </div>
               )}
@@ -459,7 +459,7 @@ export const EmployeeManagement: React.FC<EmployeeManagementProps> = ({ role }) 
               </div>
 
               <div>
-                <label className="block text-slate-400 font-medium mb-1">Basic Monthly Salary ($)</label>
+                <label className="block text-slate-400 font-medium mb-1">Basic Monthly Salary (Rs.)</label>
                 <input
                   type="number"
                   value={newSalary}

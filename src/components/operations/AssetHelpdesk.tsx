@@ -165,7 +165,7 @@ export const AssetHelpdesk: React.FC<AssetHelpdeskProps> = ({ role, defaultSubTa
                 <div className="p-4 rounded-xl border border-slate-200/40 dark:border-slate-800/40 glass-card text-center">
                   <span className="text-[10px] font-bold text-slate-400 block uppercase tracking-wider mb-1">My Hardware Value</span>
                   <span className="text-xl font-extrabold font-outfit text-indigo-650 dark:text-indigo-400">
-                    ${myAssets.reduce((sum, item) => sum + item.value, 0).toLocaleString()}
+                    Rs. {myAssets.reduce((sum, item) => sum + item.value, 0).toLocaleString()}
                   </span>
                 </div>
               </>
@@ -173,7 +173,7 @@ export const AssetHelpdesk: React.FC<AssetHelpdeskProps> = ({ role, defaultSubTa
               <>
                 <div className="p-4 rounded-xl border border-slate-200/40 dark:border-slate-800/40 glass-card text-center">
                   <span className="text-[10px] font-bold text-slate-400 block uppercase tracking-wider mb-1">Total Catalog Value</span>
-                  <span className="text-xl font-extrabold font-outfit text-slate-900 dark:text-white">$12,494</span>
+                  <span className="text-xl font-extrabold font-outfit text-slate-900 dark:text-white">Rs. 12,494</span>
                 </div>
                 <div className="p-4 rounded-xl border border-slate-200/40 dark:border-slate-800/40 glass-card text-center">
                   <span className="text-[10px] font-bold text-slate-400 block uppercase tracking-wider mb-1">Assigned Hardware Assets</span>
@@ -223,7 +223,7 @@ export const AssetHelpdesk: React.FC<AssetHelpdeskProps> = ({ role, defaultSubTa
 
                   <div className="pt-2 border-t border-slate-100 dark:border-slate-900 mt-2 flex justify-between items-center text-[10px]">
                     <span className="font-bold font-mono text-slate-400">{asset.id}</span>
-                    <span className="font-bold text-slate-800 dark:text-white">${asset.value}</span>
+                    <span className="font-bold text-slate-800 dark:text-white">Rs. {asset.value}</span>
                   </div>
                 </div>
               ))}
@@ -442,7 +442,7 @@ export const AssetHelpdesk: React.FC<AssetHelpdeskProps> = ({ role, defaultSubTa
               </div>
 
               <div>
-                <label className="block text-slate-400 font-medium mb-1">Asset Value ($)</label>
+                <label className="block text-slate-400 font-medium mb-1">Asset Value (Rs.)</label>
                 <input
                   type="number"
                   value={aValue}

@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { 
   Briefcase, 
   MapPin, 
-  DollarSign, 
+  IndianRupee, 
   Sparkles, 
   Plus, 
   X, 
@@ -69,7 +69,7 @@ export const Recruitment: React.FC = () => {
       status: "Open",
       applicantsCount: 0,
       description: jobDesc || "Job description details in database.",
-      salaryRange: jobSalary || "$100,000 - $120,000"
+      salaryRange: jobSalary || "Rs. 100,000 - Rs. 120,000"
     };
 
     dbService.addJob(newJob).then(() => {
@@ -305,7 +305,7 @@ export const Recruitment: React.FC = () => {
                 <div className="flex flex-wrap gap-x-3 gap-y-1 text-[10px] text-slate-400 font-semibold">
                   <span className="flex items-center"><Briefcase className="h-3.5 w-3.5 mr-1" />{job.department}</span>
                   <span className="flex items-center"><MapPin className="h-3.5 w-3.5 mr-1" />{job.location}</span>
-                  <span className="flex items-center"><DollarSign className="h-3.5 w-3.5 mr-1" />{job.salaryRange}</span>
+                  <span className="flex items-center"><IndianRupee className="h-3.5 w-3.5 mr-1" />{job.salaryRange}</span>
                 </div>
                 
                 <p className="text-[11px] text-slate-500 mt-1 leading-normal limit-lines-2">{job.description}</p>
@@ -385,7 +385,7 @@ export const Recruitment: React.FC = () => {
                   type="text"
                   value={jobSalary}
                   onChange={(e) => setJobSalary(e.target.value)}
-                  placeholder="e.g. $130,000 - $160,000"
+                  placeholder="e.g. Rs. 130,000 - Rs. 160,000"
                   className="w-full px-3 py-2 rounded-xl bg-slate-100/55 dark:bg-slate-900/40 border border-slate-200/40 dark:border-slate-800/40 focus:outline-none focus:border-indigo-500"
                 />
               </div>

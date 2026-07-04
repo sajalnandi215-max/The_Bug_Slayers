@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { 
-  DollarSign, 
+  IndianRupee, 
   TrendingUp, 
   AlertTriangle, 
   Mail, 
@@ -17,13 +17,13 @@ interface PayrollProps {
 export const Payroll: React.FC<PayrollProps> = ({ role }) => {
   const isEmployee = role === 'Employee';
 
-  // Get Vikram Mehta as the employee profile
+  // Get employee profile
   const employeeProfile = mockEmployees.find(e => e.id === "EMP-2026-004") || mockEmployees[3] || {
     id: "EMP-2026-004",
-    name: "Vikram Mehta",
-    email: "vikram.m@helixhrms.com",
+    name: "Employee",
+    email: "employee@company.com",
     phone: "+91 98765 43210",
-    photo: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150",
+    photo: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150",
     dob: "1992-08-25",
     gender: "Male",
     bloodGroup: "AB+",
@@ -31,7 +31,7 @@ export const Payroll: React.FC<PayrollProps> = ({ role }) => {
     maritalStatus: "Married",
     department: "Engineering",
     designation: "Senior Frontend Engineer",
-    reportingManager: "Sarah Jenkins (Principal Engineer)",
+    reportingManager: "None",
     joiningDate: "2023-09-01",
     employmentType: "Full-Time",
     status: "Active",
@@ -51,12 +51,12 @@ export const Payroll: React.FC<PayrollProps> = ({ role }) => {
       insurance: 160
     },
     emergencyContact: {
-      name: "Pooja Mehta",
+      name: "Emergency Contact",
       relationship: "Spouse",
       phone: "+91 98765 43211"
     },
     bankDetails: {
-      accountName: "Vikram Mehta",
+      accountName: "Employee",
       accountNumber: "**********938291",
       bankName: "HDFC Bank",
       ifscCode: "HDFC0000104"
@@ -105,11 +105,11 @@ export const Payroll: React.FC<PayrollProps> = ({ role }) => {
               <div className="flex justify-between items-start">
                 <span className="text-xs font-medium text-slate-400 dark:text-slate-500">Gross Monthly Earnings</span>
                 <div className="p-2 rounded-xl bg-indigo-50 dark:bg-indigo-950/20 text-indigo-500">
-                  <DollarSign className="h-4.5 w-4.5" />
+                  <IndianRupee className="h-4.5 w-4.5" />
                 </div>
               </div>
               <div className="mt-4">
-                <span className="text-2xl font-bold font-outfit text-slate-900 dark:text-white">$8,300</span>
+                <span className="text-2xl font-bold font-outfit text-slate-900 dark:text-white">Rs. 8,300</span>
                 <p className="text-[10px] text-emerald-500 mt-1 font-semibold flex items-center">
                   <TrendingUp className="h-3 w-3 mr-1" /> Basic + Allowances + HRA
                 </p>
@@ -120,12 +120,12 @@ export const Payroll: React.FC<PayrollProps> = ({ role }) => {
             <div className="p-5 rounded-2xl border border-slate-200/40 dark:border-slate-800/40 glass-card">
               <div className="flex justify-between items-start">
                 <span className="text-xs font-medium text-slate-400 dark:text-slate-500">Monthly Deductions</span>
-                <div className="p-2 rounded-xl bg-rose-50 dark:bg-rose-950/20 text-rose-500">
+                <div className="p-2 rounded-xl bg-rose-50 dark:bg-rose-955/20 text-rose-500">
                   <AlertTriangle className="h-4.5 w-4.5" />
                 </div>
               </div>
               <div className="mt-4">
-                <span className="text-2xl font-bold font-outfit text-slate-900 dark:text-white">$1,400</span>
+                <span className="text-2xl font-bold font-outfit text-slate-900 dark:text-white">Rs. 1,400</span>
                 <p className="text-[10px] text-slate-400 mt-1 font-medium">Tax + PF + ESI + Insurance</p>
               </div>
             </div>
@@ -134,12 +134,12 @@ export const Payroll: React.FC<PayrollProps> = ({ role }) => {
             <div className="p-5 rounded-2xl border border-slate-200/40 dark:border-slate-800/40 glass-card">
               <div className="flex justify-between items-start">
                 <span className="text-xs font-medium text-slate-400 dark:text-slate-500">Net Take-Home Pay</span>
-                <div className="p-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/20 text-emerald-500">
+                <div className="p-2 rounded-xl bg-emerald-50 dark:bg-emerald-955/20 text-emerald-600">
                   <CheckCircle className="h-4.5 w-4.5" />
                 </div>
               </div>
               <div className="mt-4">
-                <span className="text-2xl font-bold font-outfit text-slate-900 dark:text-white">$6,900</span>
+                <span className="text-2xl font-bold font-outfit text-slate-900 dark:text-white">Rs. 6,900</span>
                 <p className="text-[10px] text-slate-400 mt-1 font-medium">Disbursed on June 30, 2026</p>
               </div>
             </div>
@@ -151,11 +151,11 @@ export const Payroll: React.FC<PayrollProps> = ({ role }) => {
               <div className="flex justify-between items-start">
                 <span className="text-xs font-medium text-slate-400 dark:text-slate-500">Gross Monthly Outflow</span>
                 <div className="p-2 rounded-xl bg-indigo-50 dark:bg-indigo-950/20 text-indigo-500">
-                  <DollarSign className="h-4.5 w-4.5" />
+                  <IndianRupee className="h-4.5 w-4.5" />
                 </div>
               </div>
               <div className="mt-4">
-                <span className="text-2xl font-bold font-outfit text-slate-900 dark:text-white">$55,100</span>
+                <span className="text-2xl font-bold font-outfit text-slate-900 dark:text-white">Rs. 55,100</span>
                 <p className="text-[10px] text-emerald-500 mt-1 font-semibold flex items-center">
                   <TrendingUp className="h-3 w-3 mr-1" /> Within budgeted range
                 </p>
@@ -163,7 +163,7 @@ export const Payroll: React.FC<PayrollProps> = ({ role }) => {
             </div>
 
             {/* Anomaly detector */}
-            <div className="p-5 rounded-2xl border border-rose-100 dark:border-rose-950 bg-rose-500/5 dark:bg-rose-950/10 flex flex-col justify-between">
+            <div className="p-5 rounded-2xl border border-rose-100 dark:border-rose-955 bg-rose-500/5 dark:bg-rose-955/10 flex flex-col justify-between">
               <div className="flex justify-between items-start">
                 <span className="text-xs font-bold text-rose-600 dark:text-rose-400 uppercase tracking-wider flex items-center">
                   <AlertTriangle className="h-3.5 w-3.5 mr-1" /> AI Anomaly Detector
@@ -188,7 +188,7 @@ export const Payroll: React.FC<PayrollProps> = ({ role }) => {
             <div className="p-5 rounded-2xl border border-slate-200/40 dark:border-slate-800/40 glass-card">
               <div className="flex justify-between items-start">
                 <span className="text-xs font-medium text-slate-400 dark:text-slate-500">June Disbursement Status</span>
-                <div className="p-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/20 text-emerald-500">
+                <div className="p-2 rounded-xl bg-emerald-50 dark:bg-emerald-955/20 text-emerald-600">
                   <CheckCircle className="h-4.5 w-4.5" />
                 </div>
               </div>
@@ -224,15 +224,15 @@ export const Payroll: React.FC<PayrollProps> = ({ role }) => {
               <tbody>
                 {isEmployee ? (
                   employeePayslips.map((payslip) => (
-                    <tr key={payslip.period} className={`border-b border-slate-100/50 dark:border-slate-900/50 hover:bg-slate-50/50 dark:hover:bg-slate-900/20 transition-colors text-slate-700 dark:text-slate-350 ${selectedMonth === payslip.period ? 'bg-indigo-500/5 dark:bg-indigo-950/10' : ''}`}>
+                    <tr key={payslip.period} className={`border-b border-slate-100/50 dark:border-slate-900/50 hover:bg-slate-50/50 dark:hover:bg-slate-900/20 transition-colors text-slate-700 dark:text-slate-355 ${selectedMonth === payslip.period ? 'bg-indigo-500/5 dark:bg-indigo-950/10' : ''}`}>
                       <td className="py-3 font-semibold text-slate-900 dark:text-white">
                         {payslip.period}
                         <span className="block text-[9px] text-slate-400 font-normal">Monthly Salary Docket</span>
                       </td>
-                      <td className="py-3 font-mono">${payslip.basic}</td>
-                      <td className="py-3 font-mono text-emerald-600">+${payslip.allowances}</td>
-                      <td className="py-3 font-mono text-rose-500">-$600</td>
-                      <td className="py-3 font-mono font-bold text-indigo-600 dark:text-indigo-400">${payslip.net}</td>
+                      <td className="py-3 font-mono">Rs. {payslip.basic}</td>
+                      <td className="py-3 font-mono text-emerald-600">+Rs. {payslip.allowances}</td>
+                      <td className="py-3 font-mono text-rose-500">-Rs. 600</td>
+                      <td className="py-3 font-mono font-bold text-indigo-600 dark:text-indigo-400">Rs. {payslip.net}</td>
                       <td className="py-3 text-right">
                         <div className="flex justify-end space-x-2">
                           <button
@@ -260,10 +260,10 @@ export const Payroll: React.FC<PayrollProps> = ({ role }) => {
                         {emp.name}
                         <span className="block text-[9px] text-slate-400 font-normal">{emp.designation}</span>
                       </td>
-                      <td className="py-3 font-mono">${emp.salary.basic}</td>
-                      <td className="py-3 font-mono text-emerald-600">+${emp.salary.allowances}</td>
-                      <td className="py-3 font-mono text-rose-500">-${emp.salary.deductions}</td>
-                      <td className="py-3 font-mono font-bold text-indigo-600 dark:text-indigo-400">${emp.salary.net}</td>
+                      <td className="py-3 font-mono">Rs. {emp.salary.basic}</td>
+                      <td className="py-3 font-mono text-emerald-600">+Rs. {emp.salary.allowances}</td>
+                      <td className="py-3 font-mono text-rose-500">-Rs. {emp.salary.deductions}</td>
+                      <td className="py-3 font-mono font-bold text-indigo-600 dark:text-indigo-400">Rs. {emp.salary.net}</td>
                       <td className="py-3 text-right">
                         <div className="flex justify-end space-x-2">
                           <button
@@ -328,16 +328,16 @@ export const Payroll: React.FC<PayrollProps> = ({ role }) => {
             <div className="grid grid-cols-2 px-3 py-2 space-y-1.5 items-start">
               {/* Earnings Column */}
               <div className="space-y-1">
-                <div className="flex justify-between pr-2"><span>Basic Pay</span><span className="font-mono">${isEmployee ? employeeProfile.salary.basic : selectedEmp.salary.basic}</span></div>
-                <div className="flex justify-between pr-2"><span>HRA Allowance</span><span className="font-mono">${isEmployee ? employeeProfile.salary.hra : selectedEmp.salary.hra}</span></div>
-                <div className="flex justify-between pr-2"><span>Medical Allow.</span><span className="font-mono">${isEmployee ? employeeProfile.salary.allowances : selectedEmp.salary.allowances}</span></div>
+                <div className="flex justify-between pr-2"><span>Basic Pay</span><span className="font-mono">Rs. {isEmployee ? employeeProfile.salary.basic : selectedEmp.salary.basic}</span></div>
+                <div className="flex justify-between pr-2"><span>HRA Allowance</span><span className="font-mono">Rs. {isEmployee ? employeeProfile.salary.hra : selectedEmp.salary.hra}</span></div>
+                <div className="flex justify-between pr-2"><span>Medical Allow.</span><span className="font-mono">Rs. {isEmployee ? employeeProfile.salary.allowances : selectedEmp.salary.allowances}</span></div>
               </div>
 
               {/* Deductions Column */}
               <div className="space-y-1 border-l border-slate-200/20 pl-2">
-                <div className="flex justify-between"><span>Provident Fund</span><span className="font-mono text-rose-500">-${isEmployee ? employeeProfile.salary.pf : selectedEmp.salary.pf}</span></div>
-                <div className="flex justify-between"><span>Income Tax</span><span className="font-mono text-rose-500">-${isEmployee ? employeeProfile.salary.tax : selectedEmp.salary.tax}</span></div>
-                <div className="flex justify-between"><span>ESI Contribution</span><span className="font-mono text-rose-500">-${isEmployee ? employeeProfile.salary.esi : selectedEmp.salary.esi}</span></div>
+                <div className="flex justify-between"><span>Provident Fund</span><span className="font-mono text-rose-500">-Rs. {isEmployee ? employeeProfile.salary.pf : selectedEmp.salary.pf}</span></div>
+                <div className="flex justify-between"><span>Income Tax</span><span className="font-mono text-rose-500">-Rs. {isEmployee ? employeeProfile.salary.tax : selectedEmp.salary.tax}</span></div>
+                <div className="flex justify-between"><span>ESI Contribution</span><span className="font-mono text-rose-500">-Rs. {isEmployee ? employeeProfile.salary.esi : selectedEmp.salary.esi}</span></div>
               </div>
             </div>
           </div>
@@ -347,18 +347,18 @@ export const Payroll: React.FC<PayrollProps> = ({ role }) => {
             <div className="flex justify-between font-bold text-slate-800 dark:text-slate-200">
               <span>Total Earnings:</span>
               <span className="font-mono">
-                ${(isEmployee ? employeeProfile : selectedEmp).salary.basic + (isEmployee ? employeeProfile : selectedEmp).salary.hra + (isEmployee ? employeeProfile : selectedEmp).salary.allowances}
+                Rs. {(isEmployee ? employeeProfile : selectedEmp).salary.basic + (isEmployee ? employeeProfile : selectedEmp).salary.hra + (isEmployee ? employeeProfile : selectedEmp).salary.allowances}
               </span>
             </div>
             <div className="flex justify-between font-bold text-rose-500 mt-1">
               <span>Total Deductions:</span>
               <span className="font-mono">
-                -${(isEmployee ? employeeProfile : selectedEmp).salary.pf + (isEmployee ? employeeProfile : selectedEmp).salary.tax + (isEmployee ? employeeProfile : selectedEmp).salary.esi}
+                -Rs. {(isEmployee ? employeeProfile : selectedEmp).salary.pf + (isEmployee ? employeeProfile : selectedEmp).salary.tax + (isEmployee ? employeeProfile : selectedEmp).salary.esi}
               </span>
             </div>
             <div className="flex justify-between font-extrabold text-[12px] text-indigo-600 dark:text-indigo-400 mt-2.5 pt-2 border-t border-slate-200/40 dark:border-slate-800/40">
               <span>Net Pay Handout:</span>
-              <span className="font-mono">${isEmployee ? employeeProfile.salary.net : selectedEmp.salary.net}</span>
+              <span className="font-mono">Rs. {isEmployee ? employeeProfile.salary.net : selectedEmp.salary.net}</span>
             </div>
           </div>
 
