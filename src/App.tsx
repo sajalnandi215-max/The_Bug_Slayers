@@ -18,7 +18,7 @@ function App() {
   const [role, setRole] = useState('Super Admin'); // Default sandbox role
   const [currentTab, setCurrentTab] = useState('dashboard');
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
-  const [darkMode, setDarkMode] = useState(true); // Start in Dark Mode for premium aesthetics
+  const [darkMode, setDarkMode] = useState(false); // Start in Light Mode by default
 
   // Manage Tailwind Dark Mode class injection
   useEffect(() => {
