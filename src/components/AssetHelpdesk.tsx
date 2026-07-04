@@ -4,7 +4,8 @@ import {
   Plus, 
   X
 } from 'lucide-react';
-import { mockAssets, mockTickets, type Asset, type Ticket } from '../data/mockData';
+import { type Asset, type Ticket } from '../data/mockData';
+import { dbService } from '../services/dbService';
 
 interface AssetHelpdeskProps {
   role: string;
@@ -13,8 +14,13 @@ interface AssetHelpdeskProps {
 
 export const AssetHelpdesk: React.FC<AssetHelpdeskProps> = ({ role, defaultSubTab = 'assets' }) => {
   const [activeSubTab, setActiveSubTab] = useState<'assets' | 'tickets'>(defaultSubTab);
-  const [assets, setAssets] = useState<Asset[]>(mockAssets);
-  const [tickets, setTickets] = useState<Ticket[]>(mockTickets);
+  const [assets, setAssets] = useState<Asset[]>([]);
+  const [tickets, setTickets] = useState<Ticket[]>([]);
+
+  useEffect(() => {
+    dbService.getAssets().then(setAssets);
+    dbService.getTickets().then(setTickets);
+  }, []);
 
   useEffect(() => {
     setActiveSubTab(defaultSubTab);
@@ -48,10 +54,12 @@ export const AssetHelpdesk: React.FC<AssetHelpdeskProps> = ({ role, defaultSubTa
       createdDate: new Date().toISOString().split('T')[0]
     };
 
-    setTickets([newTicket, ...tickets]);
-    setShowTicketModal(false);
-    setTTitle('');
-    alert("Support ticket raised. You will be notified when it is assigned to an IT/HR representative.");
+    dbService.addTicket(newTicket).then(() => {
+      setTickets([newTicket, ...tickets]);
+      setShowTicketModal(false);
+      setTTitle('');
+      alert("Support ticket raised. You will be notified when it is assigned to an IT/HR representative.");
+    });
   };
 
   const handleAddAsset = (e: React.FormEvent) => {
@@ -68,22 +76,25 @@ export const AssetHelpdesk: React.FC<AssetHelpdeskProps> = ({ role, defaultSubTa
       purchaseDate: new Date().toISOString().split('T')[0]
     };
 
-    setAssets([newAsset, ...assets]);
-    setShowAssetModal(false);
-    setAName('');
-    setASerial('');
-    setAValue(1200);
-    alert("New asset added to system registry catalog.");
+    dbService.addAsset(newAsset).then(() => {
+      setAssets([newAsset, ...assets]);
+      setShowAssetModal(false);
+      setAName('');
+      setASerial('');
+      setAValue(1200);
+      alert("New asset added to system registry catalog.");
+    });
   };
 
   const handleResolveTicket = (ticketId: string) => {
-    setTickets(prev => prev.map(t => {
-      if (t.id === ticketId) {
-        return { ...t, status: 'Resolved' };
-      }
-      return t;
-    }));
-    alert("Ticket resolved successfully.");
+    const target = tickets.find(t => t.id === ticketId);
+    if (!target) return;
+
+    const updatedTicket = { ...target, status: 'Resolved' as const };
+    dbService.updateTicket(updatedTicket).then(() => {
+      setTickets(prev => prev.map(t => t.id === ticketId ? updatedTicket : t));
+      alert("Ticket resolved successfully.");
+    });
   };
 
   const myAssets = role === 'Employee' 

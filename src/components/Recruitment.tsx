@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   Briefcase, 
   MapPin, 
@@ -10,11 +10,17 @@ import {
   Star,
   TrendingUp
 } from 'lucide-react';
-import { mockJobs, mockCandidates, type Candidate, type Job } from '../data/mockData';
+import { type Candidate, type Job } from '../data/mockData';
+import { dbService } from '../services/dbService';
 
 export const Recruitment: React.FC = () => {
-  const [candidates, setCandidates] = useState<Candidate[]>(mockCandidates);
-  const [jobs, setJobs] = useState<Job[]>(mockJobs);
+  const [candidates, setCandidates] = useState<Candidate[]>([]);
+  const [jobs, setJobs] = useState<Job[]>([]);
+
+  useEffect(() => {
+    dbService.getJobs().then(setJobs);
+    dbService.getCandidates().then(setCandidates);
+  }, []);
   const [activeTab, setActiveTab] = useState<'pipeline' | 'jobs'>('pipeline');
   const [selectedCandidate, setSelectedCandidate] = useState<Candidate | null>(null);
   
@@ -30,23 +36,24 @@ export const Recruitment: React.FC = () => {
 
   // Move candidate to next stage simulation
   const moveCandidate = (candidateId: string, newStatus: Candidate['status']) => {
-    setCandidates(prev => prev.map(c => {
-      if (c.id === candidateId) {
-        // Log an alert simulation
-        return { 
-          ...c, 
-          status: newStatus,
-          interviews: newStatus === 'Interview' && c.interviews.length === 0 
-            ? [{ round: 'Technical Interview', date: new Date().toISOString().split('T')[0], interviewer: 'Sarah Jenkins', feedback: 'Scheduled in sandbox', rating: 3 }] 
-            : c.interviews
-        };
+    const target = candidates.find(c => c.id === candidateId);
+    if (!target) return;
+
+    const updatedCandidate: Candidate = {
+      ...target,
+      status: newStatus,
+      interviews: newStatus === 'Interview' && target.interviews.length === 0 
+        ? [{ round: 'Technical Interview', date: new Date().toISOString().split('T')[0], interviewer: 'Sarah Jenkins', feedback: 'Scheduled in database', rating: 3 }] 
+        : target.interviews
+    };
+
+    dbService.updateCandidate(updatedCandidate).then(() => {
+      setCandidates(prev => prev.map(c => c.id === candidateId ? updatedCandidate : c));
+      // Update active inspector if visible
+      if (selectedCandidate?.id === candidateId) {
+        setSelectedCandidate(updatedCandidate);
       }
-      return c;
-    }));
-    // Update active inspector if visible
-    if (selectedCandidate?.id === candidateId) {
-      setSelectedCandidate(prev => prev ? { ...prev, status: newStatus } : null);
-    }
+    });
   };
 
   const handleCreateJob = (e: React.FormEvent) => {
@@ -61,17 +68,19 @@ export const Recruitment: React.FC = () => {
       type: "Full-Time",
       status: "Open",
       applicantsCount: 0,
-      description: jobDesc || "Job description details in sandbox.",
+      description: jobDesc || "Job description details in database.",
       salaryRange: jobSalary || "$100,000 - $120,000"
     };
 
-    setJobs([...jobs, newJob]);
-    setShowAddJobModal(false);
-    // reset
-    setJobTitle('');
-    setJobLoc('');
-    setJobSalary('');
-    setJobDesc('');
+    dbService.addJob(newJob).then(() => {
+      setJobs([...jobs, newJob]);
+      setShowAddJobModal(false);
+      // reset
+      setJobTitle('');
+      setJobLoc('');
+      setJobSalary('');
+      setJobDesc('');
+    });
   };
 
   return (

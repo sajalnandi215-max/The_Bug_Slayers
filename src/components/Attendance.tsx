@@ -8,7 +8,8 @@ import {
   UserCheck,
   Smartphone
 } from 'lucide-react';
-import { mockAttendanceRecords, type AttendanceRecord } from '../data/mockData';
+import { type AttendanceRecord } from '../data/mockData';
+import { dbService } from '../services/dbService';
 
 interface AttendanceProps {
   role: string;
@@ -16,8 +17,12 @@ interface AttendanceProps {
 
 export const Attendance: React.FC<AttendanceProps> = ({ role }) => {
   const [currentTime, setCurrentTime] = useState(new Date());
-  const [attendanceLogs, setAttendanceLogs] = useState<AttendanceRecord[]>(mockAttendanceRecords);
+  const [attendanceLogs, setAttendanceLogs] = useState<AttendanceRecord[]>([]);
   const [isCheckedIn, setIsCheckedIn] = useState(false);
+
+  useEffect(() => {
+    dbService.getAttendanceLogs().then(setAttendanceLogs);
+  }, []);
   
   const filteredLogs = role === 'Employee'
     ? attendanceLogs.filter(log => log.employeeId === 'EMP-2026-004')
@@ -63,22 +68,28 @@ export const Attendance: React.FC<AttendanceProps> = ({ role }) => {
         correctionRequested: false
       };
 
-      setAttendanceLogs([newLog, ...attendanceLogs]);
-      setIsCheckedIn(true);
-      setCheckInTime(timeStr);
+      dbService.addAttendanceLog(newLog).then(() => {
+        setAttendanceLogs([newLog, ...attendanceLogs]);
+        setIsCheckedIn(true);
+        setCheckInTime(timeStr);
+      });
     } else {
       const hours = String(currentTime.getHours()).padStart(2, '0');
       const minutes = String(currentTime.getMinutes()).padStart(2, '0');
       const timeStr = `${hours}:${minutes}`;
 
-      setAttendanceLogs(prev => prev.map((log, i) => {
-        if (i === 0 && log.employeeName === 'Vikram Mehta' && log.checkOut === null) {
-          return { ...log, checkOut: timeStr };
-        }
-        return log;
-      }));
-      setIsCheckedIn(false);
-      setCheckInTime(null);
+      const targetLog = attendanceLogs.find(log => log.employeeName === 'Vikram Mehta' && log.checkOut === null);
+      if (targetLog) {
+        const updatedLog = { ...targetLog, checkOut: timeStr };
+        dbService.updateAttendanceLog(updatedLog).then(() => {
+          setAttendanceLogs(prev => prev.map(log => log.id === targetLog.id ? updatedLog : log));
+          setIsCheckedIn(false);
+          setCheckInTime(null);
+        });
+      } else {
+        setIsCheckedIn(false);
+        setCheckInTime(null);
+      }
     }
   };
 
@@ -123,7 +134,9 @@ export const Attendance: React.FC<AttendanceProps> = ({ role }) => {
         device: "Biometric Portal - 02 FaceID Ready",
         correctionRequested: false
       };
-      setAttendanceLogs([newLog, ...attendanceLogs]);
+      dbService.addAttendanceLog(newLog).then(() => {
+        setAttendanceLogs([newLog, ...attendanceLogs]);
+      });
     }, 4600);
   };
 
@@ -131,44 +144,43 @@ export const Attendance: React.FC<AttendanceProps> = ({ role }) => {
     e.preventDefault();
     if (!targetLog) return;
 
-    setAttendanceLogs(prev => prev.map(log => {
-      if (log.id === targetLog.id) {
-        return {
-          ...log,
-          correctionRequested: true,
-          correctionDetails: {
-            proposedCheckIn: proposedIn,
-            proposedCheckOut: proposedOut,
-            reason: correctionReason
-          }
-        };
+    const updatedLog: AttendanceRecord = {
+      ...targetLog,
+      correctionRequested: true,
+      correctionDetails: {
+        proposedCheckIn: proposedIn,
+        proposedCheckOut: proposedOut,
+        reason: correctionReason
       }
-      return log;
-    }));
+    };
 
-    setShowCorrectionModal(false);
-    setTargetLog(null);
-    setProposedIn('');
-    setProposedOut('');
-    setCorrectionReason('');
-    alert("Correction request submitted to manager.");
+    dbService.updateAttendanceLog(updatedLog).then(() => {
+      setAttendanceLogs(prev => prev.map(log => log.id === targetLog.id ? updatedLog : log));
+      setShowCorrectionModal(false);
+      setTargetLog(null);
+      setProposedIn('');
+      setProposedOut('');
+      setCorrectionReason('');
+      alert("Correction request submitted to manager.");
+    });
   };
 
   const approveCorrection = (logId: string) => {
-    setAttendanceLogs(prev => prev.map(log => {
-      if (log.id === logId && log.correctionDetails) {
-        return {
-          ...log,
-          checkIn: log.correctionDetails.proposedCheckIn,
-          checkOut: log.correctionDetails.proposedCheckOut,
-          status: 'Present', // Adjust status
-          correctionRequested: false,
-          correctionDetails: undefined
-        };
-      }
-      return log;
-    }));
-    alert("Correction request approved!");
+    const target = attendanceLogs.find(log => log.id === logId);
+    if (target && target.correctionDetails) {
+      const updatedLog: AttendanceRecord = {
+        ...target,
+        checkIn: target.correctionDetails.proposedCheckIn,
+        checkOut: target.correctionDetails.proposedCheckOut,
+        status: 'Present', // Adjust status
+        correctionRequested: false,
+        correctionDetails: undefined
+      };
+      dbService.updateAttendanceLog(updatedLog).then(() => {
+        setAttendanceLogs(prev => prev.map(log => log.id === logId ? updatedLog : log));
+        alert("Correction request approved!");
+      });
+    }
   };
 
   return (

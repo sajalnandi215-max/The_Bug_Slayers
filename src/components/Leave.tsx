@@ -1,20 +1,25 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   Plus, 
   X, 
   CheckCircle, 
   XCircle
 } from 'lucide-react';
-import { mockLeaveRequests, mockLeaveBalances, type LeaveRequest } from '../data/mockData';
+import { mockLeaveBalances, type LeaveRequest } from '../data/mockData';
+import { dbService } from '../services/dbService';
 
 interface LeaveProps {
   role: string;
 }
 
 export const Leave: React.FC<LeaveProps> = ({ role }) => {
-  const [requests, setRequests] = useState<LeaveRequest[]>(mockLeaveRequests);
+  const [requests, setRequests] = useState<LeaveRequest[]>([]);
   const [balances, setBalances] = useState(mockLeaveBalances);
   
+  useEffect(() => {
+    dbService.getLeaveRequests().then(setRequests);
+  }, []);
+
   const filteredRequests = role === 'Employee'
     ? requests.filter(r => r.employeeId === 'EMP-2026-004')
     : requests;
@@ -51,40 +56,48 @@ export const Leave: React.FC<LeaveProps> = ({ role }) => {
       appliedDate: new Date().toISOString().split('T')[0]
     };
 
-    setRequests([newReq, ...requests]);
-    setShowApplyModal(false);
-    // reset
-    setStartDate('');
-    setEndDate('');
-    setReason('');
-    alert(`Applied for ${diffDays} days of ${leaveType} Leave successfully.`);
+    dbService.addLeaveRequest(newReq).then(() => {
+      setRequests([newReq, ...requests]);
+      setShowApplyModal(false);
+      // reset
+      setStartDate('');
+      setEndDate('');
+      setReason('');
+      alert(`Applied for ${diffDays} days of ${leaveType} Leave successfully.`);
+    });
   };
 
   const handleAction = (reqId: string, action: 'Approved' | 'Rejected') => {
-    setRequests(prev => prev.map(req => {
-      if (req.id === reqId) {
-        // Adjust balance if approved
-        if (action === 'Approved') {
-          const empId = req.employeeId as keyof typeof mockLeaveBalances;
-          const currentBal = balances[empId];
-          const type = req.leaveType;
-          
-          if (currentBal && type in currentBal) {
-            const updatedTypeBal = Math.max(0, currentBal[type as keyof typeof currentBal] - req.days);
-            setBalances(prev => ({
-              ...prev,
-              [empId]: {
-                ...prev[empId],
-                [type]: updatedTypeBal
-              }
-            }));
+    const target = requests.find(req => req.id === reqId);
+    if (!target) return;
+
+    const updatedReq = { ...target, status: action };
+    dbService.updateLeaveRequest(updatedReq).then(() => {
+      setRequests(prev => prev.map(req => {
+        if (req.id === reqId) {
+          // Adjust balance if approved
+          if (action === 'Approved') {
+            const empId = req.employeeId as keyof typeof mockLeaveBalances;
+            const currentBal = balances[empId];
+            const type = req.leaveType;
+            
+            if (currentBal && type in currentBal) {
+              const updatedTypeBal = Math.max(0, currentBal[type as keyof typeof currentBal] - req.days);
+              setBalances(prev => ({
+                ...prev,
+                [empId]: {
+                  ...prev[empId],
+                  [type]: updatedTypeBal
+                }
+              }));
+            }
           }
+          return updatedReq;
         }
-        return { ...req, status: action };
-      }
-      return req;
-    }));
-    alert(`Leave request ${action.toLowerCase()} successfully.`);
+        return req;
+      }));
+      alert(`Leave request ${action.toLowerCase()} successfully.`);
+    });
   };
 
   // Sandbox current user balances (Vikram Mehta - EMP-2026-004)

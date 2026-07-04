@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   Shield, 
   History, 
@@ -6,11 +6,16 @@ import {
   Check, 
   AlertTriangle
 } from 'lucide-react';
-import { mockAuditLogs, type AuditLog } from '../data/mockData';
+import { type AuditLog } from '../data/mockData';
+import { dbService } from '../services/dbService';
 
 export const AdminSettings: React.FC = () => {
   const [activeSubTab, setActiveSubTab] = useState<'rbac' | 'logs' | 'backup'>('rbac');
-  const [auditLogs, setAuditLogs] = useState<AuditLog[]>(mockAuditLogs);
+  const [auditLogs, setAuditLogs] = useState<AuditLog[]>([]);
+
+  useEffect(() => {
+    dbService.getAuditLogs().then(setAuditLogs);
+  }, []);
 
   // Backup states
   const [backupProgress, setBackupProgress] = useState(0);

@@ -18,10 +18,54 @@ export const Payroll: React.FC<PayrollProps> = ({ role }) => {
   const isEmployee = role === 'Employee';
 
   // Get Vikram Mehta as the employee profile
-  const employeeProfile = mockEmployees.find(e => e.id === "EMP-2026-004") || mockEmployees[3];
+  const employeeProfile = mockEmployees.find(e => e.id === "EMP-2026-004") || mockEmployees[3] || {
+    id: "EMP-2026-004",
+    name: "Vikram Mehta",
+    email: "vikram.m@helixhrms.com",
+    phone: "+91 98765 43210",
+    photo: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150",
+    dob: "1992-08-25",
+    gender: "Male",
+    bloodGroup: "AB+",
+    nationality: "Indian",
+    maritalStatus: "Married",
+    department: "Engineering",
+    designation: "Senior Frontend Engineer",
+    reportingManager: "Sarah Jenkins (Principal Engineer)",
+    joiningDate: "2023-09-01",
+    employmentType: "Full-Time",
+    status: "Active",
+    skills: ["React", "Next.js", "Tailwind CSS", "TypeScript", "State Management"],
+    experienceYears: 6,
+    education: "B.Tech in Computer Science, IIT Bombay",
+    certifications: [],
+    salary: {
+      basic: 5200,
+      hra: 2100,
+      allowances: 1000,
+      deductions: 600,
+      tax: 800,
+      net: 6900,
+      pf: 350,
+      esi: 110,
+      insurance: 160
+    },
+    emergencyContact: {
+      name: "Pooja Mehta",
+      relationship: "Spouse",
+      phone: "+91 98765 43211"
+    },
+    bankDetails: {
+      accountName: "Vikram Mehta",
+      accountNumber: "**********938291",
+      bankName: "HDFC Bank",
+      ifscCode: "HDFC0000104"
+    },
+    assets: []
+  } as Employee;
 
   const [selectedEmp, setSelectedEmp] = useState<Employee>(employeeProfile);
-  const [employees] = useState<Employee[]>(mockEmployees);
+  const [employees] = useState<Employee[]>(mockEmployees.length > 0 ? mockEmployees : [employeeProfile]);
 
   // Track selected payslip month for employee personal view
   const [selectedMonth, setSelectedMonth] = useState<'June 2026' | 'May 2026' | 'April 2026'>('June 2026');

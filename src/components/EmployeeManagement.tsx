@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   Plus, 
   Search, 
@@ -11,19 +11,24 @@ import {
   User,
   Paperclip
 } from 'lucide-react';
-import { mockEmployees, type Employee } from '../data/mockData';
+import { type Employee } from '../data/mockData';
+import { dbService } from '../services/dbService';
 
 interface EmployeeManagementProps {
   role: string;
 }
 
 export const EmployeeManagement: React.FC<EmployeeManagementProps> = ({ role }) => {
-  const [employees, setEmployees] = useState<Employee[]>(mockEmployees);
+  const [employees, setEmployees] = useState<Employee[]>([]);
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedDept, setSelectedDept] = useState('All');
   const [selectedEmployee, setSelectedEmployee] = useState<Employee | null>(null);
   const [profileTab, setProfileTab] = useState<'personal' | 'professional' | 'salary' | 'documents' | 'assets'>('personal');
   const [showAddModal, setShowAddModal] = useState(false);
+
+  useEffect(() => {
+    dbService.getEmployees().then(setEmployees);
+  }, []);
 
   // Form states for adding employee
   const [newName, setNewName] = useState('');
@@ -94,14 +99,16 @@ export const EmployeeManagement: React.FC<EmployeeManagementProps> = ({ role }) 
       ]
     };
 
-    setEmployees([...employees, newEmp]);
-    setShowAddModal(false);
-    // Reset fields
-    setNewName('');
-    setNewEmail('');
-    setNewPhone('');
-    setNewDesignation('');
-    setNewSalary(4000);
+    dbService.addEmployee(newEmp).then(() => {
+      setEmployees([...employees, newEmp]);
+      setShowAddModal(false);
+      // Reset fields
+      setNewName('');
+      setNewEmail('');
+      setNewPhone('');
+      setNewDesignation('');
+      setNewSalary(4000);
+    });
   };
 
   return (

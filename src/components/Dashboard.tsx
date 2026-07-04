@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   Users, 
   Calendar, 
@@ -24,10 +24,9 @@ import {
   Cell
 } from 'recharts';
 import { 
-  mockEmployees, 
-  mockLeaveRequests, 
   mockAnnouncements 
 } from '../data/mockData';
+import { dbService } from '../services/dbService';
 
 interface DashboardProps {
   role: string;
@@ -35,10 +34,18 @@ interface DashboardProps {
 }
 
 export const Dashboard: React.FC<DashboardProps> = ({ role, setCurrentTab }) => {
-  // Compute analytics numbers based on mock data
-  const totalEmployees = mockEmployees.length + 139; // Add buffer to make it look like a large enterprise
-  const activeLeaves = mockEmployees.filter(e => e.status === 'On-Leave').length;
-  const pendingLeaves = mockLeaveRequests.filter(r => r.status === 'Pending').length;
+  const [employees, setEmployees] = useState<any[]>([]);
+  const [leaveRequests, setLeaveRequests] = useState<any[]>([]);
+
+  useEffect(() => {
+    dbService.getEmployees().then(setEmployees);
+    dbService.getLeaveRequests().then(setLeaveRequests);
+  }, []);
+
+  // Compute analytics numbers based on database
+  const totalEmployees = employees.length + 139; // Add buffer to make it look like a large enterprise
+  const activeLeaves = employees.filter(e => e.status === 'On-Leave').length;
+  const pendingLeaves = leaveRequests.filter(r => r.status === 'Pending').length;
   const attendanceRate = 94.6;
 
   // Chart data 1: Attendance Trends
@@ -441,7 +448,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ role, setCurrentTab }) => 
                 </div>
 
                 <div className="space-y-3">
-                  {mockLeaveRequests.filter(r => r.status === 'Pending').slice(0, 2).map((req) => (
+                  {leaveRequests.filter((r: any) => r.status === 'Pending').slice(0, 2).map((req: any) => (
                     <div key={req.id} className="p-3 rounded-xl bg-slate-50/50 dark:bg-slate-900/30 border border-slate-200/20 dark:border-slate-800/20">
                       <div className="flex justify-between items-start">
                         <div>
@@ -474,7 +481,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ role, setCurrentTab }) => 
                 onClick={() => setCurrentTab('leave')}
                 className="mt-4 flex items-center justify-between text-xs text-indigo-600 dark:text-indigo-400 font-semibold hover:underline"
               >
-                <span>View all leave requests ({mockLeaveRequests.length})</span>
+                <span>View all leave requests ({leaveRequests.length})</span>
                 <ChevronRight className="h-4 w-4" />
               </button>
             </div>
