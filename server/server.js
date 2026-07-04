@@ -159,61 +159,7 @@ function initializeDatabase() {
       interviews TEXT
     )`);
 
-    // Seed standard Employee profile so Vikram Mehta is available out-of-the-box
-    db.get("SELECT COUNT(*) as count FROM employees", (err, row) => {
-      if (!err && row.count === 0) {
-        console.log('Seeding database with default Vikram Mehta account...');
-        const stmt = db.prepare(`INSERT INTO employees VALUES (
-          ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
-        )`);
-        stmt.run(
-          "EMP-2026-004", "Vikram Mehta", "vikram.m@helixhrms.com", "+91 98765 43210",
-          "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150", "1992-08-25", "Male", "AB+",
-          "Indian", "Married", "Engineering", "Senior Frontend Engineer", "Sarah Jenkins (Principal Engineer)",
-          "2023-09-01", "Full-Time", "Active", JSON.stringify(["React", "Next.js", "Tailwind CSS", "TypeScript"]), 6,
-          "B.Tech in Computer Science, IIT Bombay", 5200, 2100, 1000, 600, 800, 6900, 350, 110, 160,
-          "Pooja Mehta", "Spouse", "+91 98765 43211", "Vikram Mehta", "**********938291", "HDFC Bank", "HDFC0000104"
-        );
-        stmt.finalize();
-      }
-    });
-
-    // Seed default jobs
-    db.get("SELECT COUNT(*) as count FROM jobs", (err, row) => {
-      if (!err && row.count === 0) {
-        console.log('Seeding database with default jobs listings...');
-        db.run(`INSERT INTO jobs VALUES (
-          "JOB-201", "Senior Backend Developer (Node.js)", "Engineering", "San Francisco, CA (Hybrid)", "Full-Time", "Open", 2,
-          "We are seeking a senior backend engineer skilled in Node.js, Express, PostgreSQL, and Redis to lead scale initiatives for Helix database architectures.", "$140k - $170k"
-        )`);
-        db.run(`INSERT INTO jobs VALUES (
-          "JOB-202", "Lead Product Designer", "Product", "London, UK (Remote)", "Full-Time", "Open", 1,
-          "Lead product designer to direct layout consolidation, UX strategies, and visual aesthetics frameworks for Helix applications.", "£85k - £110k"
-        )`);
-      }
-    });
-
-    // Seed default candidates
-    db.get("SELECT COUNT(*) as count FROM candidates", (err, row) => {
-      if (!err && row.count === 0) {
-        console.log('Seeding database with default candidates...');
-        db.run(`INSERT INTO candidates VALUES (
-          "CAN-001", "James Thorne", "james.t@gmail.com", "+1 (555) 018-9382", "Senior Backend Developer (Node.js)", "Interview", 7,
-          "james_thorne_backend.pdf", 92, "Strong technical competencies in Node.js, asynchronous flows, and distributed database designs. Minor gaps in AWS serverless.",
-          '[{"round":"Technical Round 1","date":"2026-07-01","interviewer":"Sarah Jenkins","feedback":"Excellent grasp of concurrency issues and node event loops. Solid system design answers.","rating":5}]'
-        )`);
-        db.run(`INSERT INTO candidates VALUES (
-          "CAN-002", "Elena Rostova", "elena.r@yahoo.com", "+1 (555) 021-9821", "Senior Backend Developer (Node.js)", "Screened", 6,
-          "elena_rostova.pdf", 78, "Solid backend developer, but experience is mostly Django-based rather than Node/Express.",
-          '[]'
-        )`);
-        db.run(`INSERT INTO candidates VALUES (
-          "CAN-003", "Michael Chang", "m.chang@uwaterloo.ca", "+1 (555) 019-3948", "Lead Product Designer", "Offered", 9,
-          "m_chang_portfolio.pdf", 95, "Stunning portfolio. Extensive experience with mobile app systems and dark mode interface guidelines.",
-          '[{"round":"Portfolio Review","date":"2026-06-28","interviewer":"Alex Rivera","feedback":"Outstanding visual systems. Creative thinker. Fits culture perfectly.","rating":5},{"round":"Behavioral Check","date":"2026-07-02","interviewer":"Emily Watson","feedback":"Great communicator. Clear leadership ambitions.","rating":4.5}]'
-        )`);
-      }
-    });
+    // Database seeding disabled to start with a blank database on the first day
   });
 }
 

@@ -193,12 +193,4 @@ export const mockAssets: Asset[] = [];
 export const mockAnnouncements: Announcement[] = [];
 export const mockNotifications: { id: string; title: string; message: string; type: string; time: string; read: boolean }[] = [];
 export const mockAuditLogs: AuditLog[] = [];
-export const mockLeaveBalances = {
-  "EMP-2026-004": {
-    Casual: 0,
-    Sick: 0,
-    Earned: 0,
-    CompOff: 0,
-    Unpaid: 0
-  }
-};
+export const mockLeaveBalances: Record<string, Record<string, number>> = {};
