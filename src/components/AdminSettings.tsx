@@ -68,7 +68,7 @@ export const AdminSettings: React.FC = () => {
             status: "Success"
           };
           setAuditLogs([logEntry, ...auditLogs]);
-          alert("AuraHR cloud cold-storage backup successfully compiled and locked on AWS S3 glacier.");
+          alert("Helix cloud cold-storage backup successfully compiled and locked on AWS S3 glacier.");
           return 100;
         }
         return oldProgress + 20;

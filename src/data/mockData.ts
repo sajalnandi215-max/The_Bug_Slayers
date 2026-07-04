@@ -185,7 +185,7 @@ export const mockEmployees: Employee[] = [
   {
     id: "EMP-2026-001",
     name: "Sarah Jenkins",
-    email: "sarah.j@aurahr.com",
+    email: "sarah.j@helixhrms.com",
     phone: "+1 (555) 019-2834",
     photo: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150",
     dob: "1990-05-12",
@@ -233,7 +233,7 @@ export const mockEmployees: Employee[] = [
   {
     id: "EMP-2026-002",
     name: "Alex Rivera",
-    email: "alex.r@aurahr.com",
+    email: "alex.r@helixhrms.com",
     phone: "+1 (555) 021-9382",
     photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150",
     dob: "1988-11-22",
@@ -280,7 +280,7 @@ export const mockEmployees: Employee[] = [
   {
     id: "EMP-2026-003",
     name: "Emily Watson",
-    email: "emily.w@aurahr.com",
+    email: "emily.w@helixhrms.com",
     phone: "+1 (555) 018-4920",
     photo: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150",
     dob: "1994-03-08",
@@ -327,7 +327,7 @@ export const mockEmployees: Employee[] = [
   {
     id: "EMP-2026-004",
     name: "Vikram Mehta",
-    email: "vikram.m@aurahr.com",
+    email: "vikram.m@helixhrms.com",
     phone: "+91 98765 43210",
     photo: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150",
     dob: "1992-08-25",
@@ -375,7 +375,7 @@ export const mockEmployees: Employee[] = [
   {
     id: "EMP-2026-005",
     name: "Marcus Vance",
-    email: "marcus.v@aurahr.com",
+    email: "marcus.v@helixhrms.com",
     phone: "+1 (555) 039-4829",
     photo: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150",
     dob: "1980-04-18",
@@ -423,7 +423,7 @@ export const mockEmployees: Employee[] = [
   {
     id: "EMP-2026-006",
     name: "Chloe Dubois",
-    email: "chloe.d@aurahr.com",
+    email: "chloe.d@helixhrms.com",
     phone: "+33 6 1234 5678",
     photo: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150",
     dob: "1993-07-30",
@@ -735,7 +735,7 @@ export const mockAssets: Asset[] = [
 
 export const mockAnnouncements: Announcement[] = [
   { id: "ANN-501", title: "Q3 Townhall & Product Strategy Update", content: "Join us this coming Friday at 10:00 AM EST for our global Q3 Townhall meeting. Julia Roberts (CEO) and Diana Chen (CPO) will share business progress and product roadmap details.", author: "Sophia Martinez (CHRO)", date: "2026-07-03", category: "Event" },
-  { id: "ANN-502", title: "New Remote Work & Office Hotdesking Policy", content: "We are introducing an updated Hotdesking reservation portal on AuraHR for hybrid workers. Commencing July 15th, please book your seat before visiting office Block B.", author: "Emily Watson (HR Lead)", date: "2026-07-02", category: "Policy" },
+  { id: "ANN-502", title: "New Remote Work & Office Hotdesking Policy", content: "We are introducing an updated Hotdesking reservation portal on Helix for hybrid workers. Commencing July 15th, please book your seat before visiting office Block B.", author: "Emily Watson (HR Lead)", date: "2026-07-02", category: "Policy" },
   { id: "ANN-503", title: "Urgent: Scheduled Maintenance on VPN Services", content: "IT Security will be conducting maintenance on primary VPN nodes on Saturday, July 5th, from 02:00 to 06:00 UTC. Expect transient network disruptions.", author: "IT Security Operations", date: "2026-07-04", category: "Alert" }
 ];
 

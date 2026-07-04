@@ -45,7 +45,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       case 'Team Lead':
         return { name: 'Sarah Jenkins', title: 'Principal Engineer', avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150' };
       default:
-        return { name: 'Aura Admin', title: 'Chief Administrator', avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150' };
+        return { name: 'Helix Admin', title: 'Chief Administrator', avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150' };
     }
   };
   const userProfile = getUserProfile();
@@ -158,7 +158,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           <div className="p-3 rounded-xl bg-indigo-50/50 dark:bg-indigo-950/20 border border-indigo-100/50 dark:border-indigo-900/30 flex items-start space-x-2">
             <Sparkles className="h-4 w-4 text-indigo-600 dark:text-indigo-400 mt-0.5 flex-shrink-0 animate-pulse" />
             <div className="text-[11px] leading-relaxed text-indigo-900 dark:text-indigo-300">
-              <span className="font-semibold block">AuraAI Operational Tip:</span>
+              <span className="font-semibold block">HelixAI Operational Tip:</span>
               Leave pattern detection active. 1 anomaly flagged in Finance.
             </div>
           </div>

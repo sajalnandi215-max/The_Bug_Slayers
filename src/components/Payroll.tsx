@@ -253,7 +253,7 @@ export const Payroll: React.FC<PayrollProps> = ({ role }) => {
           
           <div className="flex justify-between items-center pb-3 border-b border-slate-200/50 dark:border-slate-800/50">
             <div>
-              <span className="text-[13px] font-bold font-outfit text-slate-950 dark:text-white block">AURA ENTERPRISE INC</span>
+              <span className="text-[13px] font-bold font-outfit text-slate-950 dark:text-white block">HELIX ENTERPRISE INC</span>
               <span className="text-[8px] text-slate-400 uppercase tracking-wider block">Disbursement Pay Docket</span>
             </div>
             <div className="text-right">

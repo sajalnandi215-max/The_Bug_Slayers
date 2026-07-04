@@ -24,7 +24,7 @@ export const AIChatbot: React.FC = () => {
     { 
       id: 'm1', 
       sender: 'bot', 
-      text: "Hello! I am AuraAI, your automated HR copilot assistant. How can I assist you with talent acquisition, payroll checks, or leave audit analytics today?", 
+      text: "Hello! I am HelixAI, your automated HR copilot assistant. How can I assist you with talent acquisition, payroll checks, or leave audit analytics today?", 
       timestamp: '09:00' 
     }
   ]);
@@ -44,11 +44,11 @@ export const AIChatbot: React.FC = () => {
     let replyText = "I parsed your request. In this sandbox environment, you can run automated checks using the quick action prompts below.";
     
     if (promptText.toLowerCase().includes('resume')) {
-      replyText = "🔍 **AuraAI Resume Screening Complete:**\n\nI evaluated applicants for **Senior Backend Developer (Node.js)**:\n- **James Thorne (Match: 92%)**: Strong Node.js competencies, has solved technical rounds cleanly. Minor gaps in caching.\n- **Elena Rostova (Match: 78%)**: Solid development background, but experience is mostly Django-based rather than Node/Express.\n\n*Verdict: Recommend proceeding to interview with James Thorne immediately.*";
+      replyText = "🔍 **HelixAI Resume Screening Complete:**\n\nI evaluated applicants for **Senior Backend Developer (Node.js)**:\n- **James Thorne (Match: 92%)**: Strong Node.js competencies, has solved technical rounds cleanly. Minor gaps in caching.\n- **Elena Rostova (Match: 78%)**: Solid development background, but experience is mostly Django-based rather than Node/Express.\n\n*Verdict: Recommend proceeding to interview with James Thorne immediately.*";
     } else if (promptText.toLowerCase().includes('payroll')) {
-      replyText = "💰 **AuraAI Payroll Anomaly Alert:**\n\nI ran anomaly detection protocols on June compensation files:\n- **Flagged:** Chloe Dubois (Sales) commissions were reported twice in the ledger due to syncing collisions in Salesforce endpoints.\n- **Variance:** engineering basic wage has risen by 4% matching index adjustments.\n\n*Action advised: Re-verify Salesforce sync records before next ledger disbursal.*";
+      replyText = "💰 **HelixAI Payroll Anomaly Alert:**\n\nI ran anomaly detection protocols on June compensation files:\n- **Flagged:** Chloe Dubois (Sales) commissions were reported twice in the ledger due to syncing collisions in Salesforce endpoints.\n- **Variance:** engineering basic wage has risen by 4% matching index adjustments.\n\n*Action advised: Re-verify Salesforce sync records before next ledger disbursal.*";
     } else if (promptText.toLowerCase().includes('leave')) {
-      replyText = "📅 **AuraAI Leave Pattern Audit:**\n\nI scanned the Q3 time-off planner:\n- **Leave cap overlap:** 3 engineers have applied for Casual Leave over July 10-15.\n- **Capacity check:** Active operational engineering bandwidth will drop by 22% during this window. Core modules roadmap might experience transient delays.\n\n*Action advised: Stagger approvals or enable hot-swap contractor support.*";
+      replyText = "📅 **HelixAI Leave Pattern Audit:**\n\nI scanned the Q3 time-off planner:\n- **Leave cap overlap:** 3 engineers have applied for Casual Leave over July 10-15.\n- **Capacity check:** Active operational engineering bandwidth will drop by 22% during this window. Core modules roadmap might experience transient delays.\n\n*Action advised: Stagger approvals or enable hot-swap contractor support.*";
     }
 
     setTimeout(() => {
@@ -116,7 +116,7 @@ export const AIChatbot: React.FC = () => {
             <div className="flex items-center space-x-2">
               <Bot className="h-5 w-5" />
               <div>
-                <span className="font-outfit text-sm font-bold block leading-none">AuraAI Assistant</span>
+                <span className="font-outfit text-sm font-bold block leading-none">HelixAI Assistant</span>
                 <span className="text-[9px] text-indigo-200">Sandbox cognitive model active</span>
               </div>
             </div>
@@ -154,7 +154,7 @@ export const AIChatbot: React.FC = () => {
                   <Bot className="h-3.5 w-3.5" />
                 </div>
                 <div className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-900/35 border border-slate-200/10 text-slate-400 font-mono text-[10px] animate-pulse">
-                  AuraAI is thinking...
+                  HelixAI is thinking...
                 </div>
               </div>
             )}

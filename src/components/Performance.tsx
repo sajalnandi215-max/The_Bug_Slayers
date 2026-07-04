@@ -169,7 +169,7 @@ export const Performance: React.FC<PerformanceProps> = ({ defaultSubTab = 'okrs'
             
             <div className="flex items-center space-x-2 text-indigo-650 dark:text-indigo-400 mb-4">
               <Sparkles className="h-4.5 w-4.5 animate-pulse" />
-              <h4 className="font-outfit text-sm font-bold">AuraAI Review Suggestions</h4>
+              <h4 className="font-outfit text-sm font-bold">HelixAI Review Suggestions</h4>
             </div>
 
             <div className="space-y-4 text-xs">

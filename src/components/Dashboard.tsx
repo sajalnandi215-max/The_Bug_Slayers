@@ -150,7 +150,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ role, setCurrentTab }) => 
               <div className="space-y-2.5 text-xs text-slate-700 dark:text-slate-350">
                 <div className="flex justify-between"><span className="text-slate-400 font-medium">Department:</span><span>Engineering</span></div>
                 <div className="flex justify-between"><span className="text-slate-400 font-medium">Reporting Manager:</span><span>Sarah Jenkins (Principal)</span></div>
-                <div className="flex justify-between"><span className="text-slate-400 font-medium">Work Email:</span><span>vikram.m@aurahr.com</span></div>
+                <div className="flex justify-between"><span className="text-slate-400 font-medium">Work Email:</span><span>vikram.m@helixhrms.com</span></div>
                 <div className="flex justify-between"><span className="text-slate-400 font-medium">Joining Date:</span><span>2023-09-01</span></div>
               </div>
             </div>
@@ -385,7 +385,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ role, setCurrentTab }) => 
               <div>
                 <div className="flex items-center space-x-2 text-indigo-600 dark:text-indigo-400 mb-4">
                   <Sparkles className="h-5 w-5 animate-pulse" />
-                  <h4 className="font-outfit text-sm font-bold">AuraAI Insights Platform</h4>
+                  <h4 className="font-outfit text-sm font-bold">HelixAI Insights Platform</h4>
                 </div>
 
                 <div className="space-y-4">

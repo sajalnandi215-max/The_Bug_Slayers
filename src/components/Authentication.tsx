@@ -8,7 +8,6 @@ import {
   ShieldCheck, 
   Eye, 
   EyeOff,
-  Sparkles,
   AlertCircle,
   X
 } from 'lucide-react';
@@ -90,11 +89,11 @@ export const Authentication: React.FC<AuthenticationProps> = ({ onLoginSuccess }
           
           {/* Brand Header */}
           <div className="text-center space-y-2">
-            <div className="h-11 w-11 rounded-2xl bg-gradient-to-tr from-violet-600 to-indigo-650 flex items-center justify-center mx-auto shadow-lg shadow-indigo-600/25">
-              <Sparkles className="h-6 w-6 text-white" />
+            <div className="h-14 w-14 rounded-2xl bg-white overflow-hidden p-1 flex items-center justify-center mx-auto shadow-lg shadow-indigo-600/10">
+              <img src="/logo.png" alt="Helix Logo" className="h-full w-full object-contain rounded-xl" />
             </div>
             <h1 className="font-outfit text-2xl font-extrabold tracking-tight text-white">
-              AuraHR Platform
+              Helix HRMS
             </h1>
             <p className="text-[11px] text-slate-400 font-semibold tracking-wide uppercase">
               Secure Enterprise HR Management

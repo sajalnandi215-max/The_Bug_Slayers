@@ -8,8 +8,7 @@ import {
   User, 
   Command,
   HelpCircle,
-  LogOut,
-  Sparkles
+  LogOut
 } from 'lucide-react';
 import { mockNotifications } from '../data/mockData';
 
@@ -68,11 +67,11 @@ export const Header: React.FC<HeaderProps> = ({
     <header className="fixed top-0 left-0 right-0 z-40 h-16 border-b border-slate-200/50 dark:border-slate-800/50 glass-panel flex items-center justify-between px-6">
       {/* Brand Logo */}
       <div className="flex items-center space-x-2">
-        <div className="flex items-center justify-center h-9 w-9 rounded-xl bg-gradient-to-tr from-violet-600 to-indigo-600 shadow-lg shadow-indigo-500/20">
-          <Sparkles className="h-5 w-5 text-white" />
+        <div className="flex items-center justify-center h-9 w-9 rounded-xl bg-white overflow-hidden p-0.5 border border-slate-200/55 dark:border-slate-800/40 shadow-sm flex-shrink-0">
+          <img src="/logo.png" alt="Helix Logo" className="h-full w-full object-contain rounded-lg" />
         </div>
         <span className="font-outfit text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-violet-600 to-indigo-600 dark:from-violet-400 dark:to-indigo-400">
-          AuraHR
+          Helix
         </span>
         <span className="text-[10px] uppercase tracking-wider font-semibold px-2 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 border border-indigo-100/50 dark:border-indigo-900/30">
           Enterprise

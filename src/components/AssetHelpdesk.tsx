@@ -285,7 +285,7 @@ export const AssetHelpdesk: React.FC<AssetHelpdeskProps> = ({ role, defaultSubTa
               </div>
               <div className="p-2.5 rounded-lg bg-slate-50/50 dark:bg-slate-900/30 border border-slate-200/20 cursor-pointer hover:bg-slate-100/50 transition-colors">
                 <span className="font-bold text-slate-800 dark:text-white block">Resetting Biometric Camera Profile</span>
-                <p className="text-[10px] text-slate-500 mt-1">Open the Settings menu on the AuraHR mobile app and trigger camera calibration.</p>
+                <p className="text-[10px] text-slate-500 mt-1">Open the Settings menu on the Helix mobile app and trigger camera calibration.</p>
               </div>
             </div>
           </div>

@@ -125,7 +125,7 @@ function App() {
         </main>
       </div>
 
-      {/* Floating AuraAI Chatbot */}
+      {/* Floating HelixAI Chatbot */}
       <AIChatbot />
     </div>
   );
