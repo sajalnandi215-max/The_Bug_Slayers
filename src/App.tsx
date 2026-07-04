@@ -19,6 +19,7 @@ function App() {
   const [currentTab, setCurrentTab] = useState('dashboard');
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
   const [darkMode, setDarkMode] = useState(false); // Start in Light Mode by default
+  const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
 
   // Manage Tailwind Dark Mode class injection
   useEffect(() => {
@@ -46,7 +47,7 @@ function App() {
       const forbiddenTabs = ['employees', 'recruitment', 'settings'];
       if (forbiddenTabs.includes(currentTab)) {
         return (
-          <div className="p-8 rounded-2xl border border-rose-200/50 dark:border-rose-950/40 bg-rose-500/5 dark:bg-rose-950/10 text-center space-y-4 animate-in fade-in duration-150">
+          <div className="p-8 rounded-2xl border border-rose-200/50 dark:border-rose-955/40 bg-rose-500/5 dark:bg-rose-955/10 text-center space-y-4 animate-in fade-in duration-150">
             <h3 className="font-outfit text-sm font-bold text-rose-600 dark:text-rose-400 uppercase tracking-wider">Access Denied</h3>
             <p className="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto leading-relaxed">
               Your account permissions do not cover this administrative division. Please switch sandbox preview roles in the header or contact HR.
@@ -56,9 +57,14 @@ function App() {
       }
     }
 
+    const setTabAndCloseMobile = (tab: string) => {
+      setCurrentTab(tab);
+      setIsMobileSidebarOpen(false);
+    };
+
     switch (currentTab) {
       case 'dashboard':
-        return <Dashboard role={role} setCurrentTab={setCurrentTab} />;
+        return <Dashboard role={role} setCurrentTab={setTabAndCloseMobile} />;
       case 'employees':
         return <EmployeeManagement role={role} />;
       case 'recruitment':
@@ -80,7 +86,7 @@ function App() {
       case 'settings':
         return <AdminSettings />;
       default:
-        return <Dashboard role={role} setCurrentTab={setCurrentTab} />;
+        return <Dashboard role={role} setCurrentTab={setTabAndCloseMobile} />;
     }
   };
 
@@ -100,24 +106,36 @@ function App() {
         setDarkMode={setDarkMode} 
         role={role} 
         setRole={setRole} 
-        onLogout={handleLogout} 
+        onLogout={handleLogout}
+        onToggleMobileSidebar={() => setIsMobileSidebarOpen(!isMobileSidebarOpen)}
       />
+
+      {isMobileSidebarOpen && (
+        <div 
+          onClick={() => setIsMobileSidebarOpen(false)}
+          className="fixed inset-0 z-20 bg-slate-950/40 backdrop-blur-sm md:hidden"
+        />
+      )}
 
       <div className="flex pt-16">
         {/* Sidebar left navigation */}
         <Sidebar 
           currentTab={currentTab} 
-          setCurrentTab={setCurrentTab} 
+          setCurrentTab={(tab) => {
+            setCurrentTab(tab);
+            setIsMobileSidebarOpen(false);
+          }} 
           role={role} 
           isCollapsed={isSidebarCollapsed} 
           setIsCollapsed={setIsSidebarCollapsed} 
           onLogout={handleLogout}
+          isMobileOpen={isMobileSidebarOpen}
         />
 
         {/* Main Content Workspace viewport */}
         <main 
-          className={`flex-1 min-h-[calc(100vh-4rem)] p-6 transition-all duration-300
-            ${isSidebarCollapsed ? 'ml-16' : 'ml-64'}`}
+          className={`flex-1 min-h-[calc(100vh-4rem)] p-4 md:p-6 transition-all duration-300
+            ml-0 md:ml-16 ${isSidebarCollapsed ? 'lg:ml-16' : 'lg:ml-64'}`}
         >
           <div className="max-w-7xl mx-auto">
             {renderTabContent()}
